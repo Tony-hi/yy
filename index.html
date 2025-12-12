@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>家庭牛奶管理</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-content">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#515151" stroke-width=".5" class="header-icon"><rect x="3" y="6" width="18" height="16" rx="2" fill="#fff"/><circle cx="12" cy="10" r="4" fill="#121a7a"/></svg>
+                <h1>家庭牛奶管理</h1>
+            </div>
+        </header>
+        
+        <main class="app-main">
+            <!-- 库存概览 -->
+            <section class="stock-overview">
+                <div class="stock-cards">
+                    <div class="stock-card">
+                        <h3>徐炜城</h3>
+                        <div class="milk-count" id="cheng-count">0</div>
+                        <div class="milk-unit">盒牛奶</div>
+                    </div>
+                    <div class="stock-card">
+                        <h3>徐炜涛</h3>
+                        <div class="milk-count" id="tao-count">0</div>
+                        <div class="milk-unit">盒牛奶</div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- 入库表单 -->
+            <section id="inbound" class="operation-section active">
+                <div class="form-container">
+                    <div class="form-group">
+                        <label>添加给谁：</label>
+                        <div class="person-selector">
+                            <button class="person-btn active" data-person="cheng">徐炜城</button>
+                            <button class="person-btn" data-person="tao">徐炜涛</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>操作人：</label>
+                        <select id="inbound-operator" class="operator-select">
+                            <option value="mom">妈妈</option>
+                            <option value="dad">爸爸</option>
+                            <option value="cheng">徐炜城</option>
+                            <option value="tao">徐炜涛</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>数量：<span id="inbound-quantity-display">1盒</span></label>
+                        <div class="quantity-slider">
+                            <input type="range" id="inbound-quantity" min="1" max="24" value="1" class="slider">
+                        </div>
+                    </div>
+                    <button id="inbound-submit" class="submit-btn">确认入库</button>
+                </div>
+            </section>
+            
+            <!-- 出库表单 -->
+            <section id="outbound" class="operation-section">
+                <div class="form-container">
+                    <div class="form-group">
+                        <label>从谁那里取：</label>
+                        <div class="person-selector" id="outbound-person-selector">
+                            <button class="person-btn active" data-person="cheng">徐炜城 (0盒)</button>
+                            <button class="person-btn" data-person="tao">徐炜涛 (0盒)</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>操作人：</label>
+                        <select id="outbound-operator" class="operator-select">
+                            <option value="mom">妈妈</option>
+                            <option value="dad">爸爸</option>
+                            <option value="cheng">徐炜城</option>
+                            <option value="tao">徐炜涛</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>数量：<span id="outbound-quantity-display">1盒</span></label>
+                        <div class="quantity-slider">
+                            <input type="range" id="outbound-quantity" min="1" max="24" value="1" class="slider">
+                        </div>
+                    </div>
+                    <button id="outbound-submit" class="submit-btn">确认出库</button>
+                </div>
+            </section>
+            
+            <!-- 借奶表单 -->
+            <section id="borrow" class="operation-section">
+                <div class="form-container">
+                    <div class="form-group">
+                        <label>借奶人：</label>
+                        <select id="borrow-operator" class="operator-select">
+                            <option value="mom">妈妈</option>
+                            <option value="dad">爸爸</option>
+                            <option value="cheng">徐炜城</option>
+                            <option value="tao">徐炜涛</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>从谁借：</label>
+                        <div class="person-selector" id="borrow-person-selector">
+                            <button class="person-btn active" data-person="cheng">徐炜城 (0盒)</button>
+                            <button class="person-btn" data-person="tao">徐炜涛 (0盒)</button>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>数量：<span id="borrow-quantity-display">1盒</span></label>
+                        <div class="quantity-slider">
+                            <input type="range" id="borrow-quantity" min="1" max="24" value="1" class="slider">
+                        </div>
+                    </div>
+                    <button id="borrow-submit" class="submit-btn">确认借奶</button>
+                </div>
+            </section>
+            
+            <!-- 还奶表单 -->
+            <section id="return" class="operation-section">
+                <div class="form-container">
+                    <div class="form-group">
+                        <label>选择借奶记录：</label>
+                        <select id="borrow-record-select" class="record-select">
+                            <option value="">请选择一条借奶记录</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>操作人：</label>
+                        <select id="return-operator" class="operator-select">
+                            <option value="mom">妈妈</option>
+                            <option value="dad">爸爸</option>
+                            <option value="cheng">徐炜城</option>
+                            <option value="tao">徐炜涛</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>还奶数量：<span id="return-quantity-display">1盒</span></label>
+                        <div class="quantity-slider">
+                            <input type="range" id="return-quantity" min="1" max="24" value="1" class="slider">
+                        </div>
+                    </div>
+                    <button id="return-submit" class="submit-btn">确认还奶</button>
+                </div>
+            </section>
+            
+            <!-- 日志部分 -->
+            <section id="log" class="operation-section">
+                <div class="form-container">
+                    <div class="log-container">
+                        <h2>欠奶记录</h2>
+                        <div id="debt-container" class="log-content">
+                            <div class="no-log">暂无欠奶记录</div>
+                        </div>
+                    </div>
+                    
+                    <div class="log-container" style="margin-top: 20px;">
+                        <h2>操作日志</h2>
+                        <div id="log-container" class="log-content">
+                            <div class="no-log">暂无操作记录</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- 底部悬浮菜单栏 -->
+        <nav class="bottom-nav">
+            <div class="nav-buttons">
+                <button class="nav-btn active" data-section="inbound">入库</button>
+                <button class="nav-btn" data-section="outbound">出库</button>
+                <button class="nav-btn" data-section="borrow">借奶</button>
+                <button class="nav-btn" data-section="return">还奶</button>
+                <button class="nav-btn" data-section="log">日志</button>
+            </div>
+        </nav>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
